@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hitl
+  labels:
+    app.kubernetes.io/part-of: hitl-runtime
+    app.kubernetes.io/managed-by: kubectl
+    signet.dev/env: dev
+    signet.dev/cluster: hitl-runtime

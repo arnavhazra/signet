@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: ruff / pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ruff
+        run: |
+          pip install ruff
+          ruff check --config runtime/ruff.toml runtime/app runtime/tests
+
+      - name: Pytest
+        working-directory: runtime
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -q tests
+
+  e2e:
+    name: playwright
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Python deps
+        working-directory: runtime
+        run: pip install -r requirements.txt
+
+      - name: Web deps
+        working-directory: web
+        run: npm ci
+
+      - name: Build SPA
+        working-directory: web
+        run: npm run build
+
+      - name: Install Playwright
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright
+        working-directory: web
+        run: npx playwright test
+
+  terraform:
+    name: terraform fmt / validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform/environments/dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: terraform fmt -check (recursive)
+        working-directory: .
+        run: terraform fmt -check -recursive infra/terraform
+
+      - name: terraform init
+        run: terraform init -backend=false
+
+      - name: terraform fmt -check (environments/dev)
+        run: terraform fmt -check
+
+      - name: terraform validate
+        run: terraform validate
