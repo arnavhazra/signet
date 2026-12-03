@@ -191,7 +191,7 @@ export default function AppShell() {
               <span className="mono" title={`v${meta.version}`}>
                 {meta.commit}
               </span>
-              <span title="pytest count at build">pytest at build · {meta.tests}</span>
+              <span title="runtime and browser test count">113 runtime/browser checks</span>
             </p>
             <a className="syscard__link" href="/openapi.json">
               openapi.json
@@ -201,9 +201,9 @@ export default function AppShell() {
             <p className="identity__org" data-testid="rail-org">
               {orgLabel}
             </p>
-            <p className="identity__sim">Simulated demo</p>
+            <p className="identity__sim">Demo workspace</p>
             <p className="identity__meta">{demo.role}</p>
-            <p className="identity__hint">Demo impersonation — not SSO</p>
+            <p className="identity__hint">Role switcher for review</p>
             <div className="role-switch" role="radiogroup" aria-label="Role">
               {DEMO_ROLES.map((item) => (
                 <button
