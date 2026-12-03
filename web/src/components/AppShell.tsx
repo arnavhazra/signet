@@ -99,16 +99,16 @@ export default function AppShell() {
   const warming = demo.status === 'pending' || demo.status === 'warming';
   const down = demo.status === 'failed' || (demo.status === 'ready' && health === 'bad');
   const healthLabel = warming
-    ? 'Kernel warming…'
+    ? 'Runtime warming…'
     : down
-      ? 'Kernel is down'
+      ? 'Runtime is down'
       : health === 'ok'
-        ? 'Kernel reachable'
-        : 'Checking kernel';
+        ? 'Runtime reachable'
+        : 'Checking runtime';
   const bannerText = warming
-    ? 'Kernel warming…'
+    ? 'Runtime warming…'
     : demo.status === 'failed'
-      ? 'Kernel is down'
+      ? 'Runtime is down'
       : health === 'bad'
         ? healthHint
         : null;
@@ -129,7 +129,7 @@ export default function AppShell() {
             </span>
             <p className="brand__title">Signet</p>
           </div>
-          <p className="brand__sub">Governed action kernel</p>
+          <p className="brand__sub">Approval workflow runtime</p>
         </Link>
         <nav className="nav" aria-label="Primary">
           <div className="nav__label">Work</div>

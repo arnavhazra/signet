@@ -6,7 +6,7 @@ export default function LandingPage() {
 
   return (
     <div className="mkt-land">
-      <p className="mkt-land__eyebrow">Governed action kernel</p>
+      <p className="mkt-land__eyebrow">Approval workflow runtime</p>
       <h1 className="mkt-land__title">Signet</h1>
       <p className="mkt-land__lede">
         Ingest exceptions, halt for human control, write only through an audited tool gateway.
@@ -22,7 +22,7 @@ export default function LandingPage() {
         </div>
         <div className="mkt-beat" role="listitem">
           <p className="mkt-beat__label">Audited write</p>
-          <p>Tools persist only with an audit row. The kernel acts with oversight.</p>
+          <p>Tools persist only with an audit row. Every write has an audit row.</p>
         </div>
       </div>
       <div className="row mkt-land__cta">

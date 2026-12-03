@@ -157,7 +157,7 @@ export default function InboxPage() {
         <div>
           <p className="kicker">Inbox</p>
           <h1>Exception review</h1>
-          <p className="lede">Book vs custodian breaks. The kernel acts with oversight.</p>
+          <p className="lede">Book vs custodian breaks. Every write has an audit row.</p>
         </div>
         <div className="row">
           {active ? null : (
@@ -182,7 +182,7 @@ export default function InboxPage() {
       </header>
 
       <details className="frame" open={frameOpen} onToggle={onFrameToggle}>
-        <summary>What this kernel does</summary>
+        <summary>What this workflow does</summary>
         <ol className="thesis">
           <li>
             <strong>Ingest.</strong> Book vs custodian events become a versioned session. Delta is derived on the server.
