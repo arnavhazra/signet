@@ -191,7 +191,7 @@ export default function InboxPage() {
             <strong>Halt.</strong> High-delta writes wait for maker, then checker. Agents propose; they do not write.
           </li>
           <li>
-            <strong>Audited write.</strong> Tools persist only with an audit row. The kernel acts with oversight.
+            <strong>Audited write.</strong> Every write has an audit row.
           </li>
         </ol>
       </details>
