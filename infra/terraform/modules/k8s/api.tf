@@ -27,7 +27,7 @@ resource "kubernetes_deployment" "api" {
           "app.kubernetes.io/component" = "orchestrator"
         })
         annotations = {
-          "signet.dev/canary"   = var.canary
+          "signet.dev/canary"    = var.canary
           "prometheus.io/scrape" = "true"
           "prometheus.io/port"   = "8000"
           "prometheus.io/path"   = "/metrics"

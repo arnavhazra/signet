@@ -39,8 +39,8 @@ resource "kubernetes_namespace" "this" {
     labels = {
       "app.kubernetes.io/part-of"    = "hitl-runtime"
       "app.kubernetes.io/managed-by" = "terraform"
-      "signet.dev/env"              = var.environment
-      "signet.dev/cluster"          = var.cluster_name
+      "signet.dev/env"               = var.environment
+      "signet.dev/cluster"           = var.cluster_name
     }
   }
 }
