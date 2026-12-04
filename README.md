@@ -1,40 +1,10 @@
 # Signet
 
-Human-in-the-loop workflow kernel where agents propose actions and people approve writes through versioned workflows, tenant isolation, and replayable audit rows.
-
-## Run
-
-```bash
-cd runtime
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-
-cd ../web
-npm ci
-npm run dev
-```
-
-## Test
-
-```bash
-cd runtime && pytest
-cd ../web && npm ci && npm run test:e2e
-```
-
-## Reproducible numbers
-
-- `113` test cases across the runtime and browser suites: `cd runtime && pytest --collect-only -q` and `cd web && npm run test:e2e -- --list`
-- `403` wrong-role approval response: `cd web && npm run test:e2e -- --grep "wrong-role"`
-- `2` seeded workflows: `cd runtime && pytest tests/test_demo_account.py`
-
-
----
-
-# Signet
-
 Signet is a **human-in-the-loop (HITL) workflow kernel**: versioned DAGs, server-driven UI (SDUI), and audit-first tools. An exception event starts a durable session; logic nodes run on the server; UI nodes halt for a human; the only writes go through an allowlisted tool gateway that inserts an audit row before any remediation. It is not a chatbot.
 
-Live: [signet-pearl-iota.vercel.app](https://signet-pearl-iota.vercel.app) — landing, inbox, maker-checker, replay, auditor, admin, agent. Synthetic book-vs-custodian data only. Signup and billing are simulated.
+![Signet operations console](docs/assets/hero.png)
+
+Live: [signet-pearl-iota.vercel.app](https://signet-pearl-iota.vercel.app) — landing, inbox, maker-checker, replay, auditor, admin, agent. Demo mode uses deterministic book-versus-custodian scenarios only. Signup and billing are simulated.
 
 Repo: [github.com/arnavhazra/signet](https://github.com/arnavhazra/signet)
 
@@ -42,16 +12,19 @@ Repo: [github.com/arnavhazra/signet](https://github.com/arnavhazra/signet)
 
 Hobby deploy is **same origin**: Vite SPA + FastAPI on Vercel. Postgres is hosted Supabase. There is no Redis or NATS in production. Ingest inserts an `exception_events` outbox row and runs the DAG in the same request.
 
-```
-Browser
-  └─ Vercel Hobby (same origin)
-        ├─ static SPA (web/)
-        └─ rewrite /v1 /health /ready /admin /openapi.json /docs /mcp → FastAPI (api/index.py → runtime/)
-              ├─ DagEngine (stateless; sessions in Postgres)
-              ├─ ToolGateway (allowlist; audit row before side effect)
-              ├─ Agent gateway (propose; server-side policy; MCP at /mcp)
-              ├─ exception_events outbox
-              └─ Supabase Postgres (workflows, sessions, audit_events, remediations)
+```mermaid
+flowchart TD
+  browser[Browser console] --> vercel[Vercel same-origin deployment]
+  vercel --> spa[Static React SPA]
+  vercel --> api[FastAPI kernel]
+  api --> dag[DagEngine]
+  api --> tools[Allowlisted ToolGateway]
+  api --> agent[Agent policy gateway and MCP]
+  api --> outbox[exception_events outbox]
+  dag --> postgres[(Supabase Postgres)]
+  tools --> postgres
+  agent --> postgres
+  outbox --> postgres
 ```
 
 | Layer | Role |

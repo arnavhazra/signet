@@ -14,7 +14,7 @@ test.describe('Inbox', () => {
   test('seeds mixed rows with a unique A-214 tour account', async ({ page }) => {
     await readyConsole(page);
     await expect(page.getByRole('heading', { name: 'Exception review' })).toBeVisible();
-    await expect(page.locator('.frame')).toContainText('What this kernel does');
+    await expect(page.locator('.frame')).toContainText('What this workflow does');
     await expect(page.locator('.thesis')).toContainText('Ingest.');
     await expect(page.locator('.thesis')).toContainText('Halt.');
     await expect(page.locator('.thesis')).toContainText('Audited write.');

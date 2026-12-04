@@ -11,7 +11,7 @@ test.describe('Nav and kernel surfaces', () => {
   test('system card and role buttons render', async ({ page }) => {
     await readyConsole(page);
     await expect(page.getByTestId('system-card')).toBeVisible();
-    await expect(page.getByTestId('system-card')).toContainText(/Kernel reachable|Kernel warming/);
+    await expect(page.getByTestId('system-card')).toContainText(/Runtime reachable|Runtime warming/);
     const roles = page.getByRole('radiogroup', { name: 'Role' });
     await expect(roles).toBeVisible();
     await expect(roles.getByRole('radio')).toHaveCount(4);
